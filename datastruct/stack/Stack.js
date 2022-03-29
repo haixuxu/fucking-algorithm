@@ -7,17 +7,17 @@ export default class Stack {
     this.ledlist = new LinkedList();
   }
   push(element) {
-    this.ledlist.append(element);
+    this.ledlist.prepend(element);
   }
   pop() {
-    const tail = this.ledlist.deleteTail();
+    const head = this.ledlist.deleteHead();
     // return tail;
-    return tail && tail.value;
+    return head && head.value;
   }
 
   peek() {
-    const tail = this.ledlist.tail;
-    return tail && tail.value;
+    const head = this.ledlist.head;
+    return head && head.value;
   }
 
   isEmpty() {
@@ -33,19 +33,20 @@ export default class Stack {
     return arr.map((p) => callback(p)).join(',');
   }
   toArray() {
-    const arr = this.ledlist.toArray();
-    // console.log(arr);
-    let left = 0;
-    let right = arr.length - 1;
-    let temp;
-    while (left < right) {
-      temp = arr[left];
-      arr[left] = arr[right];
-      arr[right] = temp;
-      left++;
-      right--;
-    }
-    // console.log(arr);
-    return arr;
+    // const arr = this.ledlist.toArray();
+    // // console.log(arr);
+    // let left = 0;
+    // let right = arr.length - 1;
+    // let temp;
+    // while (left < right) {
+    //   temp = arr[left];
+    //   arr[left] = arr[right];
+    //   arr[right] = temp;
+    //   left++;
+    //   right--;
+    // }
+    // // console.log(arr);
+    // return arr;
+    return this.ledlist.toArray();
   }
 }
