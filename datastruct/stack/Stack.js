@@ -1,44 +1,51 @@
+import LinkedList from '../linked-list/LinkedList';
+/**
+ * 链表实现的栈
+ */
 export default class Stack {
   constructor() {
-    this._space = [];
+    this.ledlist = new LinkedList();
   }
   push(element) {
-    this._space.push(element);
+    this.ledlist.append(element);
   }
   pop() {
-    const element = this._space.pop();
-    return element || null;
+    const tail = this.ledlist.deleteTail();
+    // return tail;
+    return tail && tail.value;
   }
 
   peek() {
-    const last = this._space[this._space.length - 1];
-    return last || null;
+    const tail = this.ledlist.tail;
+    return tail && tail.value;
   }
 
   isEmpty() {
-    return this._space.length === 0;
+    return this.ledlist.getSize() === 0;
   }
 
   toString(callback) {
-    const len = this._space.length;
-    let s = '';
-    let ret = '';
-    for (var i = len - 1; i > -1; i--) {
-      ret = callback ? callback(this._space[i]) : this._space[i];
-      if (i === 0) {
-        s += `${ret}`;
-      } else {
-        s += `${ret},`;
-      }
+    var arr = this.toArray();
+    if (!callback) {
+      callback = (p) => p;
     }
-    return s;
+
+    return arr.map((p) => callback(p)).join(',');
   }
   toArray() {
-    const len = this._space.length;
-    let s = [];
-    for (var i = len - 1; i > -1; i--) {
-      s.push(this._space[i]);
+    const arr = this.ledlist.toArray();
+    // console.log(arr);
+    let left = 0;
+    let right = arr.length - 1;
+    let temp;
+    while (left < right) {
+      temp = arr[left];
+      arr[left] = arr[right];
+      arr[right] = temp;
+      left++;
+      right--;
     }
-    return s;
+    // console.log(arr);
+    return arr;
   }
 }

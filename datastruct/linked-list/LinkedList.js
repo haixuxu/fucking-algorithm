@@ -78,24 +78,33 @@ class LinkedList {
     if (this.head === null) {
       this.tail = null;
     }
+    this.size--;
     return head;
   }
   deleteTail() {
+    if (!this.head) {
+      return null;
+    }
     var previous;
     var current = this.head;
     while (current) {
+      // 找到了最后一个节点
       if (current.next === null) {
         break;
       }
       previous = current;
       current = current.next;
     }
+    // current指向第二个->tail的情况
     if (previous) {
       previous.next = null;
       this.tail = previous;
+      this.size--;
     } else {
+      // current指向第一个节点
       this.head = null;
       this.tail = null;
+      this.size = 0;
     }
     return current;
   }
@@ -118,6 +127,7 @@ class LinkedList {
           if (current === null) {
             this.tail = previous;
           }
+          this.size--;
         }
         continue;
       }
