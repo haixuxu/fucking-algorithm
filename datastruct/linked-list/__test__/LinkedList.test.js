@@ -45,6 +45,10 @@ describe('LinkedList', () => {
     linkedList.insert(10, 9);
 
     expect(linkedList.toString()).toBe('1,4,2,3,10');
+    linkedList.insert(3, 2);
+    linkedList.insert(2, 1);
+
+    expect(linkedList.toString()).toBe('1,2,4,3,2,3,10');
   });
 
   it('should delete node by value from linked list', () => {

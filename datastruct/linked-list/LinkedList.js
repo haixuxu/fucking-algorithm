@@ -6,12 +6,14 @@
  */
 
 import LinkedListNode from './LinkedListNode';
+import Comparator from '../../utils/comparator/Comparator';
 
 class LinkedList {
-  constructor() {
+  constructor(compareFn) {
     this.head = null; // 头指针
     this.tail = null; // 尾指针
     this.size = 0;
+    this.compare = new Comparator(compareFn);
   }
   append(value) {
     var linknode = new LinkedListNode(value);
@@ -24,6 +26,7 @@ class LinkedList {
       this.tail = linknode;
     }
     this.size++;
+    return this;
   }
   prepend(val) {
     var linknode = new LinkedListNode(val);
@@ -37,72 +40,156 @@ class LinkedList {
     }
     this.size++;
   }
-  insert()
-  contains(val) {
-    var current = this.head;
-    while (current !== null) {
-      if (current.value === val) {
-        return true;
+  insert(value, index) {
+    index = index < 0 ? 0 : index;
+    if (index === 0 || this.head === null) {
+      this.prepend(value);
+    } else {
+      let idx = 1;
+      // 使用了前后相邻两个指针
+      var previous = null;
+      var current = this.head;
+      var newNode;
+      while (current) {
+        previous = current;
+        current = current.next;
+        if (idx == index) {
+          break;
+        }
+        idx++;
       }
+      newNode = new LinkedListNode(value);
+      if (current) {
+        previous.next = newNode;
+        newNode.next = current;
+      } else {
+        this.tail.next = newNode;
+        this.tail = newNode;
+      }
+      this.size++;
+    }
+  }
+  deleteHead() {
+    var head = this.head;
+    if (!head) {
+      return null;
+    }
+    this.head = head.next;
+    if (this.head === null) {
+      this.tail = null;
+    }
+    return head;
+  }
+  deleteTail() {
+    var previous;
+    var current = this.head;
+    while (current) {
+      if (current.next === null) {
+        break;
+      }
+      previous = current;
       current = current.next;
     }
-    return false;
+    if (previous) {
+      previous.next = null;
+      this.tail = previous;
+    } else {
+      this.head = null;
+      this.tail = null;
+    }
+    return current;
+  }
+  delete(val) {
+    // 使用了前后相邻两个指针
+    var previous = null;
+    var current = this.head;
+    var delNode = null;
+    while (current) {
+      if (this.compare.equal(current.value, val)) {
+        if (previous === null) {
+          this.head = current.next;
+          current = current.next;
+          this.size--;
+          delNode = current;
+        } else {
+          previous.next = current.next;
+          delNode = current;
+          current = current.next;
+          if (current === null) {
+            this.tail = previous;
+          }
+        }
+        continue;
+      }
+      previous = current;
+      current = current.next;
+    }
+    return delNode;
   }
   clear() {
     this.head = null;
     this.next = null;
     this.size = 0;
   }
-  remove(val) {
-    var previous = null;
+  toString(callback) {
     var current = this.head;
+    var data = '';
+    var first = true;
     while (current !== null) {
-      if (current.value === val) {
-        // find
-        if (previous) {
-          previous.next = current.next;
-        } else {
-          this.head = current.next;
-        }
-        this.size--;
-        return true;
-      }
-      previous = current;
-      current = current.next;
-    }
-    return false;
-  }
-  removeAt(index) {
-    if (index > -1 && index < this.size) {
-      var start = 0;
-      var previous = null;
-      var current = this.head;
-      while (start != index) {
-        previous = current;
-        current = current.next;
-        start++;
-      }
-      if (previous) {
-        previous.next = current.next;
+      if (first) {
+        data = current.toString(callback);
+        first = false;
       } else {
-        this.head = current.next;
+        data = `${data},${current.toString(callback)}`;
       }
-      this.size--;
-      return index;
-    } else {
-      return -1;
+      current = current.next;
+    }
+    return data;
+  }
+  toArray() {
+    var current = this.head;
+    var arr = [];
+    while (current !== null) {
+      arr.push(current.value);
+      current = current.next;
+    }
+    return arr;
+  }
+  fromArray(arr) {
+    for (var i = 0; i < arr.length; i++) {
+      this.append(arr[i]);
     }
   }
-  toString() {
+  find({ value, callback }) {
     var current = this.head;
-    var data = [];
-    var index = 0;
-    while (current !== null) {
-      data.push(current.value);
-      current = current.next;
-      index++;
+    var retnode = null;
+    if (!callback) {
+      callback = (nodeValue) => this.compare.equal(nodeValue, value);
     }
-    return data.join(',');
+    while (current) {
+      if (callback(current.value)) {
+        retnode = current;
+        break;
+      }
+      current = current.next;
+    }
+    return retnode;
+  }
+  reverse() {
+    var head = this.head;
+    var tail = this.tail;
+    // 使用了前后相邻两个指针
+    var previous = null;
+    var current = head;
+    var current2;
+    while (current) {
+      current2 = current.next; // 保存后一个节点指针
+      current.next = previous; // 当前节点next指针->前一个节点
+      previous = current; // 当前节点是下一次循环的前一节点
+      current = current2; // 下一节点就是下一次循环的当前节点
+    }
+    this.head = tail;
+    this.tail = head;
   }
   getSize() {
     return this.size;
