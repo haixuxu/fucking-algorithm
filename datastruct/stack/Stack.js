@@ -4,24 +4,24 @@ import LinkedList from '../linked-list/LinkedList';
  */
 export default class Stack {
   constructor() {
-    this.ledlist = new LinkedList();
+    this.linkedList = new LinkedList();
   }
   push(element) {
-    this.ledlist.prepend(element);
+    this.linkedList.prepend(element);
   }
   pop() {
-    const head = this.ledlist.deleteHead();
+    const head = this.linkedList.deleteHead();
     // return tail;
     return head && head.value;
   }
 
   peek() {
-    const head = this.ledlist.head;
+    const head = this.linkedList.head;
     return head && head.value;
   }
 
   isEmpty() {
-    return this.ledlist.getSize() === 0;
+    return this.linkedList.getSize() === 0;
   }
 
   toString(callback) {
@@ -33,7 +33,7 @@ export default class Stack {
     return arr.map((p) => callback(p)).join(',');
   }
   toArray() {
-    // const arr = this.ledlist.toArray();
+    // const arr = this.linkedList.toArray();
     // // console.log(arr);
     // let left = 0;
     // let right = arr.length - 1;
@@ -47,6 +47,6 @@ export default class Stack {
     // }
     // // console.log(arr);
     // return arr;
-    return this.ledlist.toArray();
+    return this.linkedList.toArray();
   }
 }
