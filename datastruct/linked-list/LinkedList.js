@@ -141,30 +141,7 @@ class LinkedList {
     this.next = null;
     this.size = 0;
   }
-  toString(callback) {
-    var current = this.head;
-    var data = '';
-    var first = true;
-    while (current !== null) {
-      if (first) {
-        data = current.toString(callback);
-        first = false;
-      } else {
-        data = `${data},${current.toString(callback)}`;
-      }
-      current = current.next;
-    }
-    return data;
-  }
-  toArray() {
-    var current = this.head;
-    var arr = [];
-    while (current !== null) {
-      arr.push(current.value);
-      current = current.next;
-    }
-    return arr;
-  }
+
   fromArray(arr) {
     for (var i = 0; i < arr.length; i++) {
       this.append(arr[i]);
@@ -203,6 +180,27 @@ class LinkedList {
   }
   getSize() {
     return this.size;
+  }
+  toString(callback) {
+    var current = this.head;
+    var data = [];
+    if (!callback) {
+      callback = (val) => val;
+    }
+    while (current) {
+      data.push(callback(current.value));
+      current = current.next;
+    }
+    return data.join(',');
+  }
+  toArray() {
+    var current = this.head;
+    var arr = [];
+    while (current !== null) {
+      arr.push(current.value);
+      current = current.next;
+    }
+    return arr;
   }
 }
 
